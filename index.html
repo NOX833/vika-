@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vika Academy — Professional Training & Assessments</title>
+  <meta name="description" content="Vika Academy — Skills Development, Assessments and Training in Surface Mining" />
+  <meta name="theme-color" content="#0b1220" />
+  <style>
+    /* === Palette & Layout === */
+    :root{
+      --bg:#0b1220; --card:#0f1724; --muted:#a9b3bf; --accent:#1f7a4c; --accent2:#4f46e5;
+      --glass:rgba(255,255,255,0.03); --radius:12px; --maxw:1100px; --gap:18px;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:linear-gradient(180deg,#071029 0%, var(--bg) 100%); color:#e6eef8;
+          -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+          display:flex; justify-content:center; padding:28px;}
+    .container{width:100%; max-width:var(--maxw);}
+    a{color:inherit}
+
+    /* Header */
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px;}
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;}
+    .logo-wrap{width:64px;height:64px;border-radius:14px;overflow:hidden;background:white;display:grid;place-items:center;}
+    .logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    nav{display:flex; gap:12px; align-items:center;}
+    .nav-item{position:relative;}
+    .nav-link{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;}
+    .nav-link:hover{background:var(--glass); color:#fff}
+    /* dropdown */
+    .dropdown{position:absolute; top:calc(100% + 8px); left:0; background:var(--card); padding:8px; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,.6); display:none; min-width:200px;}
+    .dropdown a{display:block;padding:8px;border-radius:8px;color:var(--muted);text-decoration:none}
+    .dropdown a:hover{background:rgba(255,255,255,0.02); color:white}
+    .btn{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2)); color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04); color:var(--muted)}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 360px; gap:20px; align-items:center; margin-bottom:22px;}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:22px; border-radius:14px; border:1px solid rgba(255,255,255,0.03);}
+    h1{margin:0 0 8px 0; font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+
+    /* Courses gallery */
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap); margin:20px 0;}
+    .course{border-radius:12px; overflow:hidden; background:var(--card); border:1px solid rgba(255,255,255,0.03); display:flex; flex-direction:column;}
+    .course img{width:100%; height:180px; object-fit:cover; display:block}
+    .course .meta{padding:12px}
+    .course h4{margin:0 0 8px 0}
+    .course p{margin:0;color:var(--muted); font-size:14px}
+
+    /* Managers */
+    .team{display:flex; gap:16px; flex-wrap:wrap}
+    .person{display:flex; gap:12px; align-items:flex-start; background:var(--card); padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); flex:1; min-width:300px}
+    .person img{width:120px; height:120px; object-fit:cover; border-radius:10px; flex-shrink:0}
+    .person .info h3{margin:0 0 6px 0}
+    .person .info p{margin:0;color:var(--muted); font-size:14px; line-height:1.45}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns:1fr 380px; gap:18px; margin-top:18px;}
+    .contact-details{background:var(--card); padding:18px; border-radius:12px}
+    .contact-details dl{display:grid; gap:8px}
+    .map-wrap iframe{width:100%; height:100%; border:0; min-height:220px; border-radius:10px}
+
+    /* Footer */
+    footer{margin-top:20px; color:var(--muted); font-size:14px; display:flex; justify-content:space-between; align-items:center; gap:12px}
+
+    /* Floating WhatsApp */
+    .whatsapp{
+      position:fixed; right:20px; bottom:20px; z-index:1200; display:flex; align-items:center; gap:10px;
+      animation: float 3s ease-in-out infinite;
+    }
+    .whatsapp .bubble{width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 30px rgba(2,6,23,0.35);cursor:pointer}
+    .whatsapp .bubble img{width:26px; height:26px; display:block}
+    .whatsapp .label{background:rgba(11,17,32,0.9); color:white;padding:8px 12px;border-radius:999px;font-weight:700; box-shadow:0 6px 20px rgba(2,6,23,0.4)}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* Modal (Price list) */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(1,4,9,0.6); display:none; align-items:center; justify-content:center; z-index:1100; padding:20px}
+    .modal{max-width:900px; width:100%; background:var(--card); border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.04)}
+    .modal header{display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.02)}
+    .modal iframe{width:100%; height:640px; border:0;}
+
+    /* Responsive */
+    @media (max-width:800px){
+      .hero{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:700px){
+      .grid{grid-template-columns:1fr}
+      nav{display:none}
+      header{align-items:flex-start; gap:8px}
+      .whatsapp{right:12px;bottom:12px}
+      .hero h1{font-size:22px}
+    }
+
+    /* Small utility */
+    .muted{color:var(--muted)}
+    .small{font-size:14px}
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+
+    <!-- Header -->
+    <header>
+      <a class="brand" href="#" aria-label="Vika Academy home">
+  <div class="p">
+    <img
+      <img src="https://i.postimg.cc/1z738X35/vika-new-logo.jpg" alt="Vika Academy Logo">
+    
+  </div>
+ 
+</a>
+
+      <nav aria-label="Primary navigation">
+        <div class="nav-item">
+          <button class="nav-link" id="homeBtn" aria-haspopup="true" aria-expanded="false">Home ▾</button>
+          <div class="dropdown" id="homeDropdown" aria-label="Home menu">
+            <a href="#about">About us</a>
+            <a href="#courses">Courses</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#resources">Resources</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#courses">Courses</a>
+        <a class="nav-link" href="#admissions">Admissions</a>
+        <a class="nav-link" href="#contact">Contact</a>
+
+        <!-- Prices button triggers modal -->
+        <button class="btn btn-primary" id="pricesBtn" aria-controls="pricesModal">Prices</button>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="card">
+        <h1>Vika Academy — Skills Development & Assessments</h1>
+        <p class="lead">Professional and registered assessors and moderators with decades of industry experience. Training across heights, first aid, forklift, and mining-related qualifications.</p>
+        <div style="margin-top:12px;display:flex;gap:10px;">
+          <a class="btn btn-primary" href="#courses">Our Courses</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+
+        <div style="margin-top:18px; color:var(--muted); font-size:13px;">
+          <strong>Phone:</strong> 083 212 2319 &nbsp; | &nbsp; <strong>Landline:</strong> 053 050 0020
+        </div>
+      </div>
+
+      <aside class="card" aria-label="Quick links">
+        <h3 style="margin:0 0 10px 0">Quick links</h3>
+        <p class="muted small" style="margin:0 0 10px 0">Click Prices to view the full price list (opens a preview modal).</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=100086956504404&mibextid=rS40aB7S9Ucbxw6v" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn btn-ghost" href="https://drive.google.com/file/d/1fAMyWyTIqsnn-xFHw3nh7GQUi4AP7wQb/view?usp=sharing" target="_blank" rel="noopener">Profile (Drive)</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses">
+      <h2 style="margin-top:0">Courses</h2>
+      <div class="grid" role="list">
+        <!-- Heights (Drive image) -->
+        <article class="course" role="listitem">
+          <img
+            src="https://i.postimg.cc/jjBB3nx9/Whats-App-Image-2025-10-26-at-15-34-34.jpg"
+            alt="Heights training"
+            width="800" height="480"
+            loading="lazy"
+            />
+          <div class="meta">
+            <h4>Working at Heights</h4>
+            <p class="muted">Competent training and assessment for working at heights — practical + theory.</p>
+          </div>
+        </article>
+
+        <!-- First Aid (user provided same link; reusing) -->
+        <article class="course" role="listitem">
+          <img
+            src="https://i.postimg.cc/90b82Dh6/Whats-App-Image-2025-10-26-at-15-34-34-1.jpg"
+            alt="First aid training"
+            width="800" height="480"
+            loading="lazy"
+            />
+          <div class="meta">
+            <h4>First Aid</h4>
+            <p class="muted">Certified first aid courses for workplace safety and compliance.</p>
+          </div>
+        </article>
+
+        <!-- Forklift -->
+        <article class="course" role="listitem">
+          <img
+            src="https://i.postimg.cc/wx207RCh/Whats-App-Image-2025-10-26-at-15-34-33.jpg"
+            alt="Forklift training"
+            width="800" height="480"
+            loading="lazy"
+            />
+          <div class="meta">
+            <h4>Forklift Operation</h4>
+            <p class="muted">Practical and theory training for safe forklift operation and certification.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Admissions / Resources (placeholders) -->
+    <section id="admissions">
+      <h2>Admissions</h2>
+      <div class="card small muted">
+        <p>Admissions are subject to course prerequisites and seat availability. For enrolment steps and requirements, contact us via WhatsApp or phone. (Enrolment forms and dates will be provided here.)</p>
+      </div>
+    </section>
+
+    <section id="resources" style="margin-top:12px;">
+      <h2>Resources</h2>
+      <div class="card small muted">
+        <p>Training materials, learner guides and assessment tools are provided to registered learners. Click the Prices button to view the full price list and resource details.</p>
+      </div>
+    </section>
+
+    <!-- Managers / Owners -->
+    <section id="about" style="margin-top:16px;">
+      <h2>About the Management</h2>
+      <div class="team">
+        <!-- Mrs Victoria Molongwana -->
+        <div class="person">
+          <img src="https://i.postimg.cc/fWrrT9nJ/Whats-App-Image-2025-11-01-at-06-30-12.jpg" alt="Mrs Victoria Molongwana">
+          <div class="info">
+            <h3>MRS. VICTORIA MOLONGWANA</h3>
+            <p><strong class="small">A professional and registered Skills Development Facilitator, Assessor and Moderator with 22 years of experience in the surface mining industry.</strong></p>
+            <p class="muted small" style="margin-top:8px;">
+              She holds a Bachelor of Commerce degree in Human Resource Development (BHRD), Bachelor of Commerce Honours in Human Resource Management and a Master of Business Administration (MBA).
+              On the technical front, she attained National Certificate: Mineral Processing Lump Ore Beneficiation, NQF Levels 2 and 3, and Further Education and Training Certificate in Mineral Processing, as well as Occupationally Directed Education Training and Development Practices Level 5, ODETP Level 5. She holds a 51% stake in the company.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mr Kabelo Sehako -->
+        <div class="person">
+          <img src="https://i.postimg.cc/DfJtGgcx/Whats-App-Image-2025-11-01-at-06-30-24.jpg" alt="Mr Kabelo Sehako">
+          <div class="info">
+            <h3>MR. KABELO SEHAKO</h3>
+            <p><strong class="small">A professional and registered assessor and moderator with 23 years of experience in the surface mining industry.</strong></p>
+            <p class="muted small" style="margin-top:8px;">
+              He holds a B-Tech in Human Resource Management, a Bachelor of Commerce Honours in Human Resource Management, and a Master of Business Administration (MBA).
+              The technical background includes a National Certificate: Mineral Processing Lump Ore Beneficiation Level 2 to 3, and Further Education and Training Certificate in Mineral Processing as well as Occupationally Directed Education Training and Development Practices Level 5, ODETP Level 5, and a Diploma in ODETP. He holds a 49% stake in the company.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" style="margin-top:18px;">
+      <h2>Contact & Locations</h2>
+      <div class="contact-grid">
+        <div class="contact-details">
+          <dl>
+            <div>
+              <dt style="font-weight:700">WhatsApp</dt>
+              <dd class="muted">083 212 2319 (click the floating WhatsApp button to chat)</dd>
+            </div>
+            <div>
+              <dt style="font-weight:700">Landline</dt>
+              <dd class="muted">053 050 0020</dd>
+            </div>
+            <div>
+              <dt style="font-weight:700">Address (Main)</dt>
+              <dd class="muted">[Address 1 placeholder] — replace with physical address</dd>
+            </div>
+            <div>
+              <dt style="font-weight:700">Address (Branch)</dt>
+              <dd class="muted">[Address 2 placeholder] — replace with physical address</dd>
+            </div>
+            <div>
+              <dt style="font-weight:700">Profile / Documents</dt>
+              <dd class="muted"><a href="https://drive.google.com/file/d/1fAMyWyTIqsnn-xFHw3nh7GQUi4AP7wQb/view?usp=sharing" target="_blank" rel="noopener">Company profile (drive)</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="map-wrap card">
+          <!-- Map: choose a default area (Johannesburg). Replace q=... with the exact address when available. -->
+          <iframe
+            title="Vika Academy location map"
+            src="https://www.google.com/maps?q=Johannesburg&output=embed"
+            loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+<!-- START: Vika Academy — Styled Applicant Registration (paste BEFORE <!-- Courses -->) -->
+<section id="vika-reg" style="margin-top:18px;">
+  <style>
+    /* Scoped styles — uses page variables already defined (:root) */
+    #vika-reg .reg-wrap{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:22px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); box-shadow:0 14px 30px rgba(2,6,23,0.45);}
+    #vika-reg h2{margin:0 0 8px 0; font-size:20px}
+    #vika-reg .muted{color:var(--muted); font-size:13px}
+    #vika-reg .reg-grid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+    #vika-reg .form-col{min-width:0}
+    #vika-reg label{display:block;margin-top:10px;color:var(--muted);font-size:14px}
+    #vika-reg input[type="text"], #vika-reg input[type="email"], #vika-reg input[type="tel"], #vika-reg select, #vika-reg textarea {
+      width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit; box-sizing:border-box;
+      outline:none; transition:box-shadow .12s, border-color .12s;
+    }
+    #vika-reg input:focus, #vika-reg textarea:focus, #vika-reg select:focus { box-shadow:0 6px 18px rgba(79,70,229,0.06); border-color: rgba(79,70,229,0.35); }
+    #vika-reg .file-drop{margin-top:8px;padding:14px;border-radius:8px;border:1px dashed rgba(255,255,255,0.04); min-height:84px; display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.01); cursor:pointer}
+    #vika-reg .file-drop.drag{border-color:rgba(79,70,229,0.6); background:linear-gradient(90deg, rgba(79,70,229,0.04), rgba(31,122,76,0.02));}
+    #vika-reg .file-drop svg{opacity:0.9}
+    #vika-reg .files-list{margin-top:10px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto;padding-right:6px}
+    #vika-reg .right-card{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent); padding:14px; border-radius:10px; border:1px solid rgba(255,255,255,0.02)}
+    #vika-reg .small{font-size:13px;color:var(--muted)}
+    #vika-reg .actions{display:flex; gap:10px; align-items:center; margin-top:12px}
+    #vika-reg .btn-primary{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent2)); color:white; font-weight:700; cursor:pointer}
+    #vika-reg .btn-ghost{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04); background:transparent;color:var(--muted); cursor:pointer}
+    #vika-reg .progress-wrap{margin-top:10px;height:10px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden;display:none}
+    #vika-reg .progress{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s linear}
+    #vika-reg .status{margin-top:10px}
+    #vika-reg .success{background:#07382b;color:#aaf0c7;padding:10px;border-radius:8px}
+    #vika-reg .error{background:#3b0e0e;color:#ffb3b3;padding:10px;border-radius:8px}
+    @media (max-width:900px){ #vika-reg .reg-grid{grid-template-columns:1fr} #vika-reg .right-card{order:2} }
+  </style>
+
+  <div class="reg-wrap card">
+    <h2>Applicant Registration — Upload Documents</h2>
+    <div class="muted" style="margin-bottom:12px;">Max 10 MB per file. Allowed: pdf, doc, docx, png, jpg, jpeg, webp.</div>
+
+    <div class="reg-grid">
+      <!-- Form column -->
+      <div class="form-col">
+        <form id="vikaForm" onsubmit="return false;">
+          <label for="vika_name">Full name *</label>
+          <input id="vika_name" name="name" type="text" autocomplete="name" required>
+
+          <label for="vika_email">Email *</label>
+          <input id="vika_email" name="email" type="email" autocomplete="email" required>
+
+          <label for="vika_phone">Phone / WhatsApp</label>
+          <input id="vika_phone" name="phone" type="tel" autocomplete="tel">
+
+          <label for="vika_course">Course applying for</label>
+          <select id="vika_course" name="course" aria-label="Course">
+            <option value="">-- select --</option>
+            <option>Working at Heights</option>
+            <option>First Aid</option>
+            <option>Forklift</option>
+            <option>Other</option>
+          </select>
+
+          <label>Documents (multiple)</label>
+          <div id="vika_drop" class="file-drop" title="Click or drag files here to upload">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M16 16l-4-4-4 4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v8" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V12" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div style="flex:1">
+              <div style="font-weight:600">Click or drag files here</div>
+              <div class="small">Accepted: pdf, doc, docx, png, jpg, webp — max 10 MB each</div>
+            </div>
+            <div style="margin-left:auto;color:var(--muted);font-weight:700">Browse</div>
+          </div>
+          <input id="vika_files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" style="display:none">
+          <div class="files-list" id="vika_files_list">No files chosen</div>
+
+          <label for="vika_notes">Notes</label>
+          <textarea id="vika_notes" name="notes" rows="4" placeholder="Optional — add any info we should know"></textarea>
+
+          <div class="actions">
+            <button id="vika_submit" class="btn-primary" type="button">Submit registration</button>
+            <button id="vika_cancel" class="btn-ghost" type="button">Cancel</button>
+            <div id="vika_status" class="small" style="margin-left:auto"></div>
+          </div>
+
+          <div class="progress-wrap" id="vika_progress_wrap" aria-hidden="true">
+            <div class="progress" id="vika_progress"></div>
+          </div>
+
+          <div id="vika_result" class="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Right column: quick info -->
+      <aside class="right-card">
+        <h4 style="margin-top:0">Need help?</h4>
+        <div class="small">Want to apply or have questions? Upload your documents and we will respond within 24 hours.</div>
+
+        <hr style="margin:12px 0 10px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" style="flex-shrink:0"><path fill="#fff" d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <div>
+            <div style="font-weight:700">Contact</div>
+            <div class="small">WhatsApp: <a href="https://wa.me/27832122319" target="_blank" rel="noopener">083 212 2319</a></div>
+            <div class="small">Landline: 053 050 0020</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <a class="btn-ghost" href="https://drive.google.com/file/d/1fAMyWyTIqsnn-xFHw3nh7GQUi4AP7wQb/view?usp=sharing" target="_blank" rel="noopener">Company profile</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const drop = document.getElementById('vika_drop');
+      const fileInput = document.getElementById('vika_files');
+      const filesList = document.getElementById('vika_files_list');
+      const submitBtn = document.getElementById('vika_submit');
+      const cancelBtn = document.getElementById('vika_cancel');
+      const statusEl = document.getElementById('vika_status');
+      const resultEl = document.getElementById('vika_result');
+      const progressWrap = document.getElementById('vika_progress_wrap');
+      const progressBar = document.getElementById('vika_progress');
+
+      function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+      // open file dialog when clicking drop area
+      drop.addEventListener('click', ()=> fileInput.click());
+      // support drag/drop
+      ['dragenter','dragover'].forEach(evt=> drop.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); drop.classList.add('drag'); }));
+      ['dragleave','drop'].forEach(evt=> drop.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); drop.classList.remove('drag'); }));
+      drop.addEventListener('drop', e => {
+        const dt = e.dataTransfer;
+        if (dt && dt.files) fileInput.files = dt.files;
+        updateFilesList();
+      });
+
+      fileInput.addEventListener('change', updateFilesList);
+      function updateFilesList(){
+        const arr = Array.from(fileInput.files || []);
+        if(!arr.length){ filesList.textContent = 'No files chosen'; return; }
+        filesList.innerHTML = arr.map(f => `<div><strong>${escapeHtml(f.name)}</strong> — ${(f.size/1024/1024).toFixed(2)} MB</div>`).join('');
+      }
+
+      cancelBtn.addEventListener('click', () => {
+        document.getElementById('vikaForm').reset();
+        filesList.textContent = 'No files chosen';
+        resultEl.innerHTML = ''; statusEl.textContent = '';
+      });
+
+      // helper encode
+      function fileToBase64(file){
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res({ name: file.name, mime: file.type || 'application/octet-stream', dataBase64: r.result.split(',')[1] });
+          r.onerror = rej;
+          r.readAsDataURL(file);
+        });
+      }
+
+      submitBtn.addEventListener('click', async () => {
+        resultEl.innerHTML = ''; statusEl.textContent = '';
+        const name = document.getElementById('vika_name').value.trim();
+        const email = document.getElementById('vika_email').value.trim();
+        if(!name || !email){ statusEl.textContent = 'Please provide name and email.'; return; }
+
+        const files = Array.from(fileInput.files || []);
+        const allowed = /\.(pdf|docx?|png|jpe?g|webp)$/i;
+        const maxBytes = 10 * 1024 * 1024;
+        for(const f of files){
+          if(!allowed.test(f.name)){ resultEl.innerHTML = '<div class="error">Unsupported file: '+escapeHtml(f.name)+'</div>'; return; }
+          if(f.size > maxBytes){ resultEl.innerHTML = '<div class="error">File too large: '+escapeHtml(f.name)+'</div>'; return; }
+        }
+
+        // build payload for Apps Script or FormData for server
+        const payloadBase = {
+          name, email,
+          phone: document.getElementById('vika_phone').value.trim(),
+          course: document.getElementById('vika_course').value,
+          notes: document.getElementById('vika_notes').value.trim()
+        };
+
+        // If Apps Script environment is present
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          try {
+            statusEl.textContent = 'Encoding files...';
+            const encoded = [];
+            for(let i=0;i<files.length;i++){
+              statusEl.textContent = 'Encoding ' + (i+1) + '/' + files.length + ' — ' + files[i].name;
+              encoded.push(await fileToBase64(files[i]));
+            }
+            const payload = Object.assign({}, payloadBase, { files: encoded });
+
+            statusEl.textContent = 'Uploading to Drive...';
+            google.script.run.withSuccessHandler(function(resp){
+              if(resp && resp.success){
+                resultEl.innerHTML = '<div class="success">✅ Submitted successfully. <br>Folder: <a href="'+resp.folderUrl+'" target="_blank">'+resp.folderUrl+'</a></div>';
+                document.getElementById('vikaForm').reset(); updateFilesList();
+                statusEl.textContent = '';
+              } else {
+                resultEl.innerHTML = '<div class="error">Saved but returned unexpected result.</div>';
+              }
+            }).withFailureHandler(function(err){
+              resultEl.innerHTML = '<div class="error">Server error: '+(err.message||err.toString())+'</div>';
+              statusEl.textContent = '';
+            }).saveAndEmailSubmission(payload);
+          } catch (err) {
+            console.error(err);
+            resultEl.innerHTML = '<div class="error">Error preparing files: '+escapeHtml(err.message||err.toString())+'</div>';
+            statusEl.textContent = '';
+          }
+          return;
+        }
+
+        // Otherwise, post to /register endpoint
+        try {
+          const fd = new FormData();
+          fd.append('name', payloadBase.name);
+          fd.append('email', payloadBase.email);
+          if (payloadBase.phone) fd.append('phone', payloadBase.phone);
+          if (payloadBase.course) fd.append('course', payloadBase.course);
+          if (payloadBase.notes) fd.append('notes', payloadBase.notes);
+          files.forEach(f => fd.append('files', f, f.name));
+
+          // show progress bar only if server supports it (we will attempt with fetch + XMLHttpRequest fallback)
+          progressWrap.style.display = 'block';
+          progressBar.style.width = '0%';
+          statusEl.textContent = 'Uploading to server...';
+
+          // Use XHR to show progress
+          await new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '/register', true);
+            xhr.upload.onprogress = function(e){
+              if(e.lengthComputable){
+                const pct = Math.round((e.loaded / e.total) * 100);
+                progressBar.style.width = pct + '%';
+              }
+            };
+            xhr.onload = function(){
+              progressWrap.style.display = 'none';
+              progressBar.style.width = '0%';
+              if(xhr.status >= 200 && xhr.status < 300){
+                let json = {};
+                try { json = JSON.parse(xhr.responseText || '{}'); } catch(e){}
+                if(json && json.success){
+                  resultEl.innerHTML = '<div class="success">✅ Submitted successfully. ID: '+escapeHtml(json.id||'')+'</div>';
+                  document.getElementById('vikaForm').reset(); updateFilesList();
+                  resolve();
+                } else {
+                  resultEl.innerHTML = '<div class="error">Upload failed: '+escapeHtml(json && json.error ? json.error : xhr.statusText) +'</div>';
+                  resolve();
+                }
+              } else {
+                resultEl.innerHTML = '<div class="error">Upload failed (status '+xhr.status+')</div>';
+                resolve();
+              }
+            };
+            xhr.onerror = function(){ progressWrap.style.display='none'; reject(new Error('Network error')); };
+            xhr.send(fd);
+          });
+
+          statusEl.textContent = '';
+        } catch (err) {
+          console.error(err);
+          progressWrap.style.display = 'none';
+          resultEl.innerHTML = '<div class="error">Network/server error: '+escapeHtml(err.message||err.toString())+'</div>';
+          statusEl.textContent = '';
+        }
+      });
+    })();
+  </script>
+</section>
+<!-- END: Vika Academy — Styled Applicant Registration -->
+
+    <footer>
+      <div>© <span id="year"></span> Vika Academy</div>
+      <div>
+        <a href="https://www.facebook.com/profile.php?id=100086956504404&mibextid=rS40aB7S9Ucbxw6v" target="_blank" rel="noopener" class="muted small">Facebook</a>
+        &nbsp; • &nbsp;
+        <a href="https://drive.google.com/file/d/1fAMyWyTIqsnn-xFHw3nh7GQUi4AP7wQb/view?usp=sharing" target="_blank" rel="noopener" class="muted small">Profile</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Floating WhatsApp button -->
+  <div class="whatsapp" aria-hidden="false">
+    <a href="https://wa.me/27832122319" target="_blank" rel="noopener" aria-label="Chat on WhatsApp with Vika Academy">
+      <div class="bubble" title="Chat on WhatsApp">
+        <!-- small whatsapp svg -->
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffffff' d='M20.5 3.5A11.9 11.9 0 0 0 12 1C6 1 1.7 4.9 1 10.2c-.1.9 0 2 .3 2.9L1 23l9.9-2.6c1 .3 2 .4 3.1.4 6 0 10.4-3.8 10.9-9.1.2-1.4.2-3-.4-4.3zM12 21.5c-1 0-2-.2-3-.5L4 22l1.2-4.7C4 15.3 3.8 13.7 4 12.1 4.6 7.9 8.8 5 12 5c5 0 6.5 3.8 6.1 7.7-.4 3.4-3.3 6.8-6.1 8.8-.5.3-1 .5-1 .5z'/></svg>" alt="whatsapp">
+      </div>
+    </a>
+    <a class="label" href="https://wa.me/27832122319" target="_blank" rel="noopener">Chat: 083 212 2319</a>
+  </div>
+
+  <!-- Prices Modal (hidden initially) -->
+  <div class="modal-backdrop" id="pricesModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <header>
+        <strong>Price list — Vika Academy</strong>
+        <div>
+          <button id="closeModal" class="btn btn-ghost" aria-label="Close prices">Close</button>
+        </div>
+      </header>
+      <!-- Embedded Google Doc preview so it looks like an image/document -->
+      <iframe
+        src="https://docs.google.com/document/d/1xjUJHyhpPS57s2YVVU-G8lWRzyulih_o/preview"
+        title="Vika Academy price list"
+        loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // === Small interactive behaviour ===
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Home dropdown toggle
+    const homeBtn = document.getElementById('homeBtn');
+    const homeDropdown = document.getElementById('homeDropdown');
+    homeBtn?.addEventListener('click', function(e){
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!expanded));
+      homeDropdown.style.display = expanded ? 'none' : 'block';
+    });
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!homeBtn.contains(e.target) && !homeDropdown.contains(e.target)) {
+        homeDropdown.style.display = 'none';
+        homeBtn?.setAttribute('aria-expanded','false');
+      }
+    });
+
+    // Prices modal
+    const pricesBtn = document.getElementById('pricesBtn');
+    const pricesModal = document.getElementById('pricesModal');
+    const closeModal = document.getElementById('closeModal');
+
+    function openModal() {
+      pricesModal.style.display = 'flex';
+      pricesModal.setAttribute('aria-hidden','false');
+      // prevent background scroll
+      document.documentElement.style.overflow = 'hidden';
+    }
+    function hideModal() {
+      pricesModal.style.display = 'none';
+      pricesModal.setAttribute('aria-hidden','true');
+      document.documentElement.style.overflow = '';
+    }
+    pricesBtn?.addEventListener('click', openModal);
+    closeModal?.addEventListener('click', hideModal);
+    pricesModal?.addEventListener('click', (e) => {
+      if (e.target === pricesModal) hideModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideModal();
+    });
+
+    // Accessibility: ensure iframe has title (done inline). Nothing else heavy required.
+
+    /* === Image sharpness advice (not JS) ===
+       - The embedded Drive images are displayed via drive.google.com/uc?export=view&id=...
+       - If images appear soft, replace each with a higher-resolution source (2x the displayed size).
+       - You can add a 2x srcset like:
+         <img src="...id=ABC" srcset="...id=ABC 1x, ...id=ABC2 2x" width="800" height="480" />
+       - Prefer WebP/AVIF exports for sharper results and smaller file sizes.
+    */
+  </script>
+</body>
+</html>
